@@ -1,0 +1,18 @@
+#include<iostream>
+using namespace std;
+
+int main()
+{
+	while (true)
+	{
+		int* zahl = NULL;
+		zahl = new int; //Dynamically allocates memory for one integer
+
+		cout << "Bitte geben Sie eine Zahl ein: ";
+		cin >> *zahl;
+
+		cout << "Ihre Zahl: " << *zahl << endl;
+
+		delete zahl;
+	}
+}
