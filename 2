@@ -1,0 +1,32 @@
+#include<iostream>
+using namespace std;
+
+int main()
+{
+	while (true)
+	{
+		int* zahl = NULL;
+		int size;
+
+		cout << "Wie viele Zahlen?: ";
+		cin >> size;
+
+		zahl = new int[size];
+
+		for (int i = 0;i < size;i++)
+		{
+			cout << "Zahl " << i + 1 << ": ";
+			cin >> zahl[i];
+		}
+
+		cout << "Ihre Zahlen: ";
+
+		for (int i = 0;i < size;i++)
+		{
+			cout << zahl[i]<<" ";
+		}
+		cout << endl;
+
+		delete[] zahl;
+	}
+}
