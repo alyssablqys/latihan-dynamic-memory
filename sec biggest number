@@ -1,0 +1,46 @@
+#include<iostream>
+using namespace std;
+
+int secbig(int* zahl, int size)
+{
+	int max = zahl[0];
+	int secmax=zahl[1];
+
+	for (int i = 0;i < size;i++)
+	{
+		if (zahl[i] >max)
+		{
+			max=zahl[i];
+		}
+
+		else if (zahl[i]>secmax&&zahl[i]<max)
+		{
+			secmax = zahl[i];
+		}
+	}
+	return secmax;
+}
+
+int main()
+{
+	while (true)
+	{
+		int size;
+		cout << "Wie viele Zahlen?: ";
+		cin >> size;
+
+		int* zahl = NULL;
+		zahl = new int[size];
+
+		for (int i = 0;i < size;i++)
+		{
+			cout << "Zahl " << i + 1 << ": ";
+			cin >> zahl[i];
+		}
+
+		int result = secbig(zahl, size);
+		cout << "Zweitgroesste Zahl: " << result << endl;
+
+		delete[] zahl;
+	}
+}
