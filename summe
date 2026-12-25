@@ -1,0 +1,54 @@
+#include<iostream>
+using namespace std;
+
+int positive(int* zahl, int size)
+{
+	int psumme = 0;
+	for (int i = 0;i < size;i++)
+	{
+		if (zahl[i] >0)
+		{
+			psumme = psumme + zahl[i];
+		}
+	}
+	return psumme;
+}
+
+int negative(int* zahl, int size)
+{
+	int nsumme = 0;
+	for (int i = 0;i < size;i++)
+	{
+		if (zahl[i] < 0)
+		{
+			nsumme = nsumme + zahl[i];
+		}
+	}
+	return nsumme;
+}
+
+int main()
+{
+	while (true)
+	{
+		int size;
+		cout << "Wie viele Zahlen?: ";
+		cin >> size;
+
+		int* zahl = NULL;
+		zahl = new int[size];
+
+		for (int i = 0;i < size;i++)
+		{
+			cout << "Zahl " << i + 1 << ": ";
+			cin >> zahl[i];
+		}
+
+		int presult = positive(zahl, size);
+		int nresult = negative(zahl, size);
+		cout << "Summe der positive Zahlen: " << presult << endl;
+		cout << "Summe der negative Zahlen: " << nresult << endl;
+
+		delete[] zahl;
+	}
+}
